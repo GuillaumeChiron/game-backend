@@ -1,0 +1,48 @@
+# Feuille de route
+
+Rythme : 5 matinées par semaine (~15-20 h). Une petite tâche terminée par matinée.
+
+## MVP
+
+### Semaine 1 : squelette
+- [ ] Dépôt GitHub, README de 3 phrases
+- [ ] `django-admin startproject config backend`, `.env` à partir de `.env.example`
+- [ ] Settings avec django-environ
+- [ ] App `accounts` + modèle User personnalisé **avant la première migration**
+- [ ] `docker compose up`, migrations, superutilisateur, admin accessible
+- [ ] Route `/api/v1/health/` + test pytest
+- [ ] CI verte sur GitHub Actions
+- [ ] Premier déploiement en ligne
+
+### Semaine 2 : développeurs, jeux, clés
+- [ ] Inscription et connexion des développeurs
+- [ ] Création et liste des jeux
+- [ ] Génération de clés d'API (hachées, affichées une seule fois) et révocation
+- [ ] Permission `IsGameOwner` + tests d'isolation
+
+### Semaine 3 : joueurs
+- [ ] Classe d'authentification `ApiKeyAuthentication`
+- [ ] Connexion joueur par `device_id` → jeton joueur
+- [ ] Classe d'authentification joueur + tests
+
+### Semaine 4 : scores et classements
+- [ ] Modèles `Leaderboard` et `Score`
+- [ ] Service `submit_score()` (Postgres)
+- [ ] Synchronisation Redis (`ZADD GT/LT`, `ZREVRANGE`, `ZREVRANK`)
+- [ ] Top N et rang du joueur
+- [ ] Commande `rebuild_leaderboards`
+
+### Semaine 5 : plugin Godot
+- [ ] Plugin GDScript : login, envoi de score, lecture du classement
+- [ ] Intégration dans mon jeu
+
+### Semaine 6 : finitions
+- [ ] Throttling, format d'erreur unique
+- [ ] Documentation OpenAPI (drf-spectacular)
+- [ ] README complet : démo, schéma, choix techniques, lancement en local
+
+## Après le MVP
+
+- **V2** : tableau de bord Vue, sauvegardes cloud, succès, Celery
+- **V3** : microservice FastAPI d'ingestion, statistiques de jeu
+- **V4** : temps réel (Django Channels), lobbies, matchmaking
