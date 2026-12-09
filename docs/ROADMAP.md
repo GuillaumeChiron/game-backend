@@ -5,9 +5,9 @@ Rythme : 5 matinées par semaine (~15-20 h). Une petite tâche terminée par mat
 ## MVP
 
 ### Semaine 1 : squelette
-- [ ] Dépôt GitHub, README de 3 phrases
-- [ ] `django-admin startproject config backend`, `.env` à partir de `.env.example`
-- [ ] Settings avec django-environ
+- [x] Dépôt GitHub, README de 3 phrases
+- [x] `django-admin startproject config backend`, `.env` à partir de `.env.example`
+- [x] Settings avec django-environ
 - [ ] App `accounts` + modèle User personnalisé **avant la première migration**
 - [ ] `docker compose up`, migrations, superutilisateur, admin accessible
 - [ ] Route `/api/v1/health/` + test pytest
