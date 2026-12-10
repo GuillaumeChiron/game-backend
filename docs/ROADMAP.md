@@ -8,14 +8,17 @@ Rythme : 5 matinées par semaine (~15-20 h). Une petite tâche terminée par mat
 - [x] Dépôt GitHub, README de 3 phrases
 - [x] `django-admin startproject config backend`, `.env` à partir de `.env.example`
 - [x] Settings avec django-environ
-- [ ] App `accounts` + modèle User personnalisé **avant la première migration**
-- [ ] `docker compose up`, migrations, superutilisateur, admin accessible
+- [x] App `accounts` + modèle User personnalisé **avant la première migration**
+- [x] `docker compose up`, migrations, superutilisateur, admin accessible
 - [ ] Route `/api/v1/health/` + test pytest
 - [ ] CI verte sur GitHub Actions
 - [ ] Premier déploiement en ligne
 
 ### Semaine 2 : développeurs, jeux, clés
 - [ ] Inscription et connexion des développeurs
+  - ⚠️ Faille « mass assignment » : `create_user(**extra_fields)` accepte n'importe quel champ.
+    Le serializer d'inscription doit lister explicitement les champs acceptés (jamais `"__all__"`),
+    et un test doit vérifier qu'envoyer `is_staff: true` ne crée pas un compte staff.
 - [ ] Création et liste des jeux
 - [ ] Génération de clés d'API (hachées, affichées une seule fois) et révocation
 - [ ] Permission `IsGameOwner` + tests d'isolation

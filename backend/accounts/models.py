@@ -35,5 +35,9 @@ class Developer(AbstractUser):
     USERNAME_FIELD = "email"
     REQUIRED_FIELDS = []
 
+    class Meta:
+        verbose_name = "developer"
+        verbose_name_plural = "developers"
+
     def __str__(self):
         return self.email
