@@ -10,7 +10,7 @@ Rythme : 5 matinées par semaine (~15-20 h). Une petite tâche terminée par mat
 - [x] Settings avec django-environ
 - [x] App `accounts` + modèle User personnalisé **avant la première migration**
 - [x] `docker compose up`, migrations, superutilisateur, admin accessible
-- [ ] Route `/api/v1/health/` + test pytest
+- [x] Route `/api/v1/health/` + test pytest
 - [ ] CI verte sur GitHub Actions
 - [ ] Premier déploiement en ligne
 
