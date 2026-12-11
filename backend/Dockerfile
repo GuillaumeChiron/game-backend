@@ -11,4 +11,10 @@ RUN pip install --no-cache-dir -r requirements-dev.txt
 COPY . .
 
 EXPOSE 8000
-CMD ["python", "manage.py", "runserver", "0.0.0.0:8000"]
+# Production : gunicorn (en dev, docker-compose.yml remplace cette commande par runserver).
+# Forme « shell » pour que $PORT et $WEB_CONCURRENCY soient remplacés ; `exec` fait de
+# gunicorn le processus principal (PID 1), qui reçoit donc les signaux d'arrêt de la plateforme.
+CMD exec gunicorn config.wsgi:application \
+    --bind 0.0.0.0:${PORT:-8000} \
+    --workers ${WEB_CONCURRENCY:-2} \
+    --access-logfile -
