@@ -4,3 +4,4 @@ django-environ
 psycopg[binary]
 redis
 gunicorn
+whitenoise

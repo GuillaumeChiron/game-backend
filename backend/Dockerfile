@@ -10,6 +10,13 @@ RUN pip install --no-cache-dir -r requirements-dev.txt
 
 COPY . .
 
+# Rassemble les fichiers statiques dans STATIC_ROOT, au build. Le .env n'existe pas ici :
+# on passe des valeurs factices à CETTE commande seulement (rien n'est gravé dans l'image,
+# et collectstatic ne se connecte pas à la base).
+RUN SECRET_KEY=collectstatic-build-only \
+    DATABASE_URL=sqlite:////tmp/unused.db \
+    python manage.py collectstatic --noinput
+
 EXPOSE 8000
 # Production : gunicorn (en dev, docker-compose.yml remplace cette commande par runserver).
 # Forme « shell » pour que $PORT et $WEB_CONCURRENCY soient remplacés ; `exec` fait de
