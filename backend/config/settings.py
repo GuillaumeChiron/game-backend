@@ -28,6 +28,34 @@ SECRET_KEY = env("SECRET_KEY")
 DEBUG = env("DEBUG")
 ALLOWED_HOSTS = env.list("ALLOWED_HOSTS", default=[])
 
+# HTTPS : sécurisé par défaut (prod), désactivé explicitement dans le .env de dev.
+SECURE_SSL_REDIRECT = env.bool("SECURE_SSL_REDIRECT", default=True)
+SESSION_COOKIE_SECURE = env.bool("SESSION_COOKIE_SECURE", default=True)
+CSRF_COOKIE_SECURE = env.bool("CSRF_COOKIE_SECURE", default=True)
+
+# HSTS : valeur courte tant que le déploiement n'est pas stabilisé (1 h).
+# À augmenter progressivement (1 jour, 1 semaine, puis 1 an) une fois le HTTPS validé.
+SECURE_HSTS_SECONDS = env.int("SECURE_HSTS_SECONDS", default=3600)
+SECURE_HSTS_INCLUDE_SUBDOMAINS = env.bool("SECURE_HSTS_INCLUDE_SUBDOMAINS", default=True)
+# Pas de preload : il exige un domaine racine qui nous appartient (pas *.onrender.com)
+# et il est quasi irréversible.
+SECURE_HSTS_PRELOAD = False
+
+# Derrière le proxy HTTPS de la plateforme, la requête arrive en HTTP au conteneur :
+# Django lit l'en-tête X-Forwarded-Proto posé par le proxy pour savoir qu'elle était
+# chiffrée (sinon SECURE_SSL_REDIRECT boucle à l'infini). À activer UNIQUEMENT derrière
+# un proxy qui écrase cet en-tête, sinon un client pourrait se faire passer pour du HTTPS.
+if env.bool("BEHIND_HTTPS_PROXY", default=False):
+    SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+
+SILENCED_SYSTEM_CHECKS = [
+    # Le MVP n'envoie aucun email : le backend console de MAILERS est un choix assumé.
+    # À retirer dès qu'on envoie un vrai mail (ex. réinitialisation de mot de passe).
+    "mail.E001",
+    # HSTS preload volontairement désactivé (voir SECURE_HSTS_PRELOAD ci-dessus).
+    "security.W021",
+]
+
 
 # Application definition
 

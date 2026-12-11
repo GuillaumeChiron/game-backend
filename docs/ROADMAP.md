@@ -11,7 +11,7 @@ Rythme : 5 matinées par semaine (~15-20 h). Une petite tâche terminée par mat
 - [x] App `accounts` + modèle User personnalisé **avant la première migration**
 - [x] `docker compose up`, migrations, superutilisateur, admin accessible
 - [x] Route `/api/v1/health/` + test pytest
-- [ ] CI verte sur GitHub Actions
+- [x] CI verte sur GitHub Actions
 - [ ] Premier déploiement en ligne
 
 ### Semaine 2 : développeurs, jeux, clés

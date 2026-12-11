@@ -35,6 +35,11 @@ jobs:
       DATABASE_URL: postgres://gamebackend:gamebackend@localhost:5432/gamebackend
       REDIS_URL: redis://localhost:6379/0
       ALLOWED_HOSTS: localhost
+      # Pas de HTTPS en CI : sinon le client de test reçoit des redirections 301.
+      SECURE_SSL_REDIRECT: "False"
+      SESSION_COOKIE_SECURE: "False"
+      CSRF_COOKIE_SECURE: "False"
+      SECURE_HSTS_SECONDS: "0"
 
     steps:
       - uses: actions/checkout@v4
