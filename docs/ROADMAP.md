@@ -12,7 +12,7 @@ Rythme : 5 matinées par semaine (~15-20 h). Une petite tâche terminée par mat
 - [x] `docker compose up`, migrations, superutilisateur, admin accessible
 - [x] Route `/api/v1/health/` + test pytest
 - [x] CI verte sur GitHub Actions
-- [ ] Premier déploiement en ligne
+- [x] Premier déploiement en ligne
 
 ### Semaine 2 : développeurs, jeux, clés
 - [ ] Inscription et connexion des développeurs
