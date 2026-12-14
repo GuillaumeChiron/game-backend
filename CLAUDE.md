@@ -40,6 +40,7 @@ Voir `docs/ARCHITECTURE.md` et `docs/ROADMAP.md`.
 ## Commandes utiles
 
 - `docker compose up` : lance l'API, Postgres et Redis
+- API en local : http://localhost:8000/api/v1/ (santé : http://localhost:8000/api/v1/health/, admin : http://localhost:8000/admin/)
 - `docker compose exec api python manage.py migrate`
 - `docker compose exec api pytest`
 - `cd backend && ruff check --fix . && ruff format .`
