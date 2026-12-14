@@ -31,6 +31,8 @@ Voir `docs/ARCHITECTURE.md` et `docs/ROADMAP.md`.
 ## Conventions
 
 - Vues fines, logique métier dans `services.py` de chaque app.
+- Les serializers valident, les vues appellent les services : jamais de `serializer.save()` pour créer ou modifier des objets métier (pas de `create()`/`update()` surchargés dans les serializers).
+- Les services prennent des arguments nommés explicites, jamais `**validated_data` (défense en profondeur contre le mass assignment).
 - Tout accès à Redis isolé dans un module dédié (`redis_store.py`).
 - Toutes les requêtes côté jeu sont filtrées par le jeu authentifié (`request.auth.game`). L'isolation entre jeux est testée.
 - Routes sous `/api/v1/`. Format d'erreur unique : `{"error": {"code": "...", "message": "..."}}`.

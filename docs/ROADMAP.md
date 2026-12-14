@@ -19,6 +19,9 @@ Rythme : 5 matinées par semaine (~15-20 h). Une petite tâche terminée par mat
   - ⚠️ Faille « mass assignment » : `create_user(**extra_fields)` accepte n'importe quel champ.
     Le serializer d'inscription doit lister explicitement les champs acceptés (jamais `"__all__"`),
     et un test doit vérifier qu'envoyer `is_staff: true` ne crée pas un compte staff.
+  - ⚠️ Casse des emails : `normalize_email` ne met en minuscules que le domaine.
+    `Test@exemple.fr` et `test@exemple.fr` créent deux comptes distincts. À traiter avec la connexion
+    (normaliser en minuscules à l'inscription, comparaison insensible à la casse au login) + test.
 - [ ] Création et liste des jeux
 - [ ] Génération de clés d'API (hachées, affichées une seule fois) et révocation
 - [ ] Permission `IsGameOwner` + tests d'isolation
