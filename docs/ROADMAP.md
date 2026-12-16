@@ -19,13 +19,21 @@ Rythme : 5 matinées par semaine (~15-20 h). Une petite tâche terminée par mat
   - [x] `POST /api/v1/auth/register/` : serializer, service `register_developer`, vue, routes
   - [x] Tests d'inscription : hachage du mot de passe, mot de passe faible, email déjà pris,
     `is_staff`/`is_superuser` ignorés, GET → 405
-  - [ ] Connexion (choix JWT ou session, cf. ARCHITECTURE.md) ← **prochaine étape**
-  - ⚠️ Faille « mass assignment » : `create_user(**extra_fields)` accepte n'importe quel champ.
-    Le serializer d'inscription doit lister explicitement les champs acceptés (jamais `"__all__"`),
-    et un test doit vérifier qu'envoyer `is_staff: true` ne crée pas un compte staff.
+  - [x] Connexion JWT (simplejwt, choix documenté dans ARCHITECTURE.md) : login, refresh, `GET /auth/profil/`, tests
+    (+ contournement du bug simplejwt 5.5.1 : refresh d'un compte supprimé → 500)
+  - [ ] Casse des emails : backend d'authentification insensible à la casse + minuscules à l'inscription
+    + tests (dont un test direct du backend refusant un compte inactif) ← **prochaine étape**
+  - ✅ Faille « mass assignment » : traitée (champs explicites + service à arguments nommés),
+    couverte par `test_register_ignores_is_staff_and_is_superuser`.
   - ⚠️ Casse des emails : `normalize_email` ne met en minuscules que le domaine.
     `Test@exemple.fr` et `test@exemple.fr` créent deux comptes distincts. À traiter avec la connexion
     (normaliser en minuscules à l'inscription, comparaison insensible à la casse au login) + test.
+  - ⚠️ Pas de limite de débit sur `login/` et `register/` (force brute) : `ScopedRateThrottle`
+    à ajouter avant la semaine 6 si possible.
+  - Suites de la revue du 2026-12-16, à caser quand c'est pertinent :
+    figer les versions de `requirements.txt` ; `SIGNING_KEY` JWT dédiée ;
+    tests jeton d'accès expiré et refresh d'un compte désactivé ; fixture `auth_client` dans
+    `conftest.py` (utile dès les jeux) ; renommer `test_views.py` → `test_register.py`.
 - [ ] Création et liste des jeux
 - [ ] Génération de clés d'API (hachées, affichées une seule fois) et révocation
 - [ ] Permission `IsGameOwner` + tests d'isolation

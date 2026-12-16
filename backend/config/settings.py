@@ -10,6 +10,7 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/6.1/ref/settings/
 """
 
+from datetime import timedelta
 from pathlib import Path
 
 import environ
@@ -169,3 +170,35 @@ MAILERS = {
 }
 
 AUTH_USER_MODEL = "accounts.Developer"
+
+
+# Django REST framework
+# https://www.django-rest-framework.org/api-guide/settings/
+
+REST_FRAMEWORK = {
+    # Développeurs : JWT uniquement.
+    # Les authentifications clé d'API et joueur seront ajoutées par vue.
+    "DEFAULT_AUTHENTICATION_CLASSES": [
+        "rest_framework_simplejwt.authentication.JWTAuthentication",
+    ],
+    # Sécurisé par défaut : toute vue exige un utilisateur authentifié,
+    # sauf celles qui déclarent explicitement `permission_classes = [AllowAny]`.
+    "DEFAULT_PERMISSION_CLASSES": [
+        "rest_framework.permissions.IsAuthenticated",
+    ],
+}
+
+
+# JWT (djangorestframework-simplejwt)
+# https://django-rest-framework-simplejwt.readthedocs.io/en/latest/settings.html
+
+SIMPLE_JWT = {
+    # Jeton d'accès court : un JWT n'est pas révocable, on limite la fenêtre en cas de vol.
+    "ACCESS_TOKEN_LIFETIME": timedelta(minutes=15),
+    "REFRESH_TOKEN_LIFETIME": timedelta(days=7),
+    # Signé avec SECRET_KEY (valeur par défaut) : changer SECRET_KEY invalide tous les jetons.
+    "ALGORITHM": "HS256",
+    "AUTH_HEADER_TYPES": ("Bearer",),
+    # Corrige l'erreur 500 sur le refresh d'un compte supprimé (voir accounts/serializers.py).
+    "TOKEN_REFRESH_SERIALIZER": "accounts.serializers.SafeTokenRefreshSerializer",
+}
