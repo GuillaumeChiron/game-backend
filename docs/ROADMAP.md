@@ -17,9 +17,9 @@ Rythme : 5 matinées par semaine (~15-20 h). Une petite tâche terminée par mat
 ### Semaine 2 : développeurs, jeux, clés
 - [ ] Inscription et connexion des développeurs
   - [x] `POST /api/v1/auth/register/` : serializer, service `register_developer`, vue, routes
-  - [ ] Tests d'inscription : hachage du mot de passe, mot de passe faible, email déjà pris,
-    `is_staff`/`is_superuser` ignorés, GET → 405 ← **prochaine étape**
-  - [ ] Connexion (choix JWT ou session, cf. ARCHITECTURE.md)
+  - [x] Tests d'inscription : hachage du mot de passe, mot de passe faible, email déjà pris,
+    `is_staff`/`is_superuser` ignorés, GET → 405
+  - [ ] Connexion (choix JWT ou session, cf. ARCHITECTURE.md) ← **prochaine étape**
   - ⚠️ Faille « mass assignment » : `create_user(**extra_fields)` accepte n'importe quel champ.
     Le serializer d'inscription doit lister explicitement les champs acceptés (jamais `"__all__"`),
     et un test doit vérifier qu'envoyer `is_staff: true` ne crée pas un compte staff.
