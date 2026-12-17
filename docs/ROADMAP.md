@@ -15,19 +15,20 @@ Rythme : 5 matinées par semaine (~15-20 h). Une petite tâche terminée par mat
 - [x] Premier déploiement en ligne
 
 ### Semaine 2 : développeurs, jeux, clés
-- [ ] Inscription et connexion des développeurs
+- [x] Inscription et connexion des développeurs
   - [x] `POST /api/v1/auth/register/` : serializer, service `register_developer`, vue, routes
   - [x] Tests d'inscription : hachage du mot de passe, mot de passe faible, email déjà pris,
     `is_staff`/`is_superuser` ignorés, GET → 405
   - [x] Connexion JWT (simplejwt, choix documenté dans ARCHITECTURE.md) : login, refresh, `GET /auth/profil/`, tests
     (+ contournement du bug simplejwt 5.5.1 : refresh d'un compte supprimé → 500)
-  - [ ] Casse des emails : backend d'authentification insensible à la casse + minuscules à l'inscription
-    + tests (dont un test direct du backend refusant un compte inactif) ← **prochaine étape**
+  - [x] Casse des emails : backend d'authentification insensible à la casse (`CaseInsensitiveEmailBackend`)
+    + minuscules et contrôle de doublon `iexact` à l'inscription (`validate_email`) + tests
   - ✅ Faille « mass assignment » : traitée (champs explicites + service à arguments nommés),
     couverte par `test_register_ignores_is_staff_and_is_superuser`.
-  - ⚠️ Casse des emails : `normalize_email` ne met en minuscules que le domaine.
-    `Test@exemple.fr` et `test@exemple.fr` créent deux comptes distincts. À traiter avec la connexion
-    (normaliser en minuscules à l'inscription, comparaison insensible à la casse au login) + test.
+  - ⚠️ Casse des emails, reste à faire : `createsuperuser` ne passe pas par le serializer
+    (`Admin@x.fr` peut coexister avec `admin@x.fr` → `MultipleObjectsReturned` au login, 500).
+    Solution : contrainte `UniqueConstraint(Lower("email"))` + minuscules dans `create_user`.
+    `aauthenticate` (asynchrone) non surchargé : sans effet tant que tout est synchrone.
   - ⚠️ Pas de limite de débit sur `login/` et `register/` (force brute) : `ScopedRateThrottle`
     à ajouter avant la semaine 6 si possible.
   - Suites de la revue du 2026-12-16, à caser quand c'est pertinent :

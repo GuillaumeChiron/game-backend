@@ -16,6 +16,11 @@ class RegisterSerializer(serializers.ModelSerializer):
         password_validation.validate_password(value)
         return value
 
+    def validate_email(self, value):
+        if Developer.objects.filter(email__iexact=value).exists():
+            raise serializers.ValidationError("Un compte existe déjà avec cet email")
+        return value.lower()
+
 
 class ProfilSerializer(serializers.ModelSerializer):
     class Meta:

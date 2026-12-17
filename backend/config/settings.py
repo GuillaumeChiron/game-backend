@@ -171,6 +171,7 @@ MAILERS = {
 
 AUTH_USER_MODEL = "accounts.Developer"
 
+AUTHENTICATION_BACKENDS = ["accounts.backends.CaseInsensitiveEmailBackend"]
 
 # Django REST framework
 # https://www.django-rest-framework.org/api-guide/settings/
